@@ -7,10 +7,10 @@
   <link rel="preload" as="fetch" crossorigin href="./assets/billiards-DSh3S_m9.wav" />
   <link rel="manifest" href="./manifest.json" />
   <title>中式八球 PRO 3D · HEYBALL CHAMPIONSHIP</title>
-  <script type="module" crossorigin src="./assets/index-BZXRzfkt.js"></script>
-  <link rel="modulepreload" crossorigin href="./assets/three-Dglkmq7l.js">
+  <script type="module" crossorigin src="./assets/index-weedg5Yx.js"></script>
+  <link rel="modulepreload" crossorigin href="./assets/three-DXXn9dHf.js">
   <link rel="modulepreload" crossorigin href="./assets/peerjs-DMCxoq8V.js">
-  <link rel="stylesheet" crossorigin href="./assets/index-Dl71vce8.css">
+  <link rel="stylesheet" crossorigin href="./assets/index-BZwyijvK.css">
 </head>
 <body>
   <div id="canvas-container"></div>
@@ -44,7 +44,7 @@
     </div>
 
     <div class="lobby-hero">
-      <div class="hero-badge">游戏版本 v1.0.10</div>
+      <div class="hero-badge">游戏版本 v1.1.1</div>
       <h1 class="hero-title">中式台球 <span>PRO 3D</span></h1>
       <div class="format-selector variant-selector" id="lobby-variant-selector">
         <span>玩法：</span>
@@ -79,8 +79,8 @@
 
       <div class="mode-card online-card" id="card-online">
         <div class="mode-icon">🌐</div>
-        <div class="mode-title">跨电脑联机对战</div>
-        <div class="mode-desc">创建 4 位房间号 · 发链接给好友全球直连开黑</div>
+        <div class="mode-title">跨端联机对战</div>
+        <div class="mode-desc">创建 4 位房间号，邀请电脑或手机好友加入</div>
         <div class="mode-tag">WebRTC P2P + 实时语音级同步 + 聊天</div>
         <button class="mode-cta cyan" id="start-online-btn">进入联机大厅</button>
       </div>
@@ -238,7 +238,15 @@
     </div>
 
     <!-- Bottom-Center: Clean App Controls Bar -->
+    <div id="chalk-rub-hint" class="chalk-rub-hint" role="status" hidden></div>
     <footer class="hud-bottom">
+      <button type="button" class="pill-btn chalk-control" id="chalk-btn" title="点击或按 C 擦粉，长按或按住 I 查看皮头" aria-label="皮头余粉 100%，擦粉">
+        <canvas id="chalk-tip-face" width="64" height="64" aria-hidden="true"></canvas>
+        <span class="chalk-readout">
+          <span>皮头余粉 <b id="chalk-pct">100%</b></span>
+          <span class="chalk-verb" id="chalk-verb">擦粉 · 长按查看</span>
+        </span>
+      </button>
       <div class="control-group">
         <button class="pill-btn" id="home-btn" title="返回游戏主大厅">🏠 大厅</button>
       </div>
@@ -279,8 +287,8 @@
   <!-- ======================================================== -->
   <div class="modal-backdrop hidden" id="online-modal">
     <div class="modal-box online-box">
-      <h2>🌐 双人跨电脑联机对战</h2>
-      <p class="online-sub">支持全球公网 WebRTC P2P 直连 & 局域网秒连，实时同步瞄准、加塞、出杆与聊天</p>
+      <h2>🌐 双人跨端联机对战</h2>
+      <p class="online-sub">用电脑或手机打开游戏，输入同一个房间号即可对战</p>
 
       <div class="online-field">
         <label>你的昵称</label>
@@ -321,7 +329,7 @@
 
       <div id="online-waiting-view" class="hidden">
         <div class="room-code-card">
-          <div class="rc-label">房间号（发给另一台电脑）</div>
+          <div class="rc-label">房间号（发给好友）</div>
           <div class="rc-number" id="waiting-room-code">----</div>
           <div class="rc-link-box" id="invite-link-text">生成邀请链接中...</div>
           <button class="primary-btn full" id="copy-invite-btn">📋 一键复制邀请链接</button>
@@ -349,12 +357,25 @@
         </div>
       </div>
       <div class="setting-group">
-        <label>3D 球杆皮肤</label>
+        <label>品牌球杆</label>
+        <div class="seg-row" id="brand-cue-seg" role="group" aria-label="品牌球杆"></div>
+      </div>
+      <div class="setting-group">
+        <label>基础球杆</label>
         <div class="seg-row" id="cue-seg">
-          <button class="seg-btn active" data-cue="maple">经典枫木</button>
-          <button class="seg-btn" data-cue="carbon">碳纤维</button>
-          <button class="seg-btn" data-cue="royal">紫檀金</button>
-          <button class="seg-btn" data-cue="aurora">极光钛</button>
+          <button class="seg-btn active" data-cue="maple">枫木杆</button>
+          <button class="seg-btn" data-cue="ash">白蜡木杆</button>
+          <button class="seg-btn" data-cue="carbon">碳纤维杆</button>
+          <button class="seg-btn" data-cue="break">冲球杆</button>
+        </div>
+        <p id="cue-spec" aria-live="polite"></p>
+      </div>
+      <div class="setting-group">
+        <label>巧克款式</label>
+        <div class="seg-row" id="chalk-seg">
+          <button class="seg-btn active" data-chalk="square">蓝色方块</button>
+          <button class="seg-btn" data-chalk="round">绿色圆柱</button>
+          <button class="seg-btn" data-chalk="hex">蓝色六角</button>
         </div>
       </div>
       <div class="setting-group">
